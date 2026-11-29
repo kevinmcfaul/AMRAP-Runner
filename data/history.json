@@ -64,6 +64,17 @@
         "wall-sit",
         "step-jack"
       ]
+    },
+    "2026-11-29": {
+      "title": "Smooth Metronome",
+      "format": "emom",
+      "ids": [
+        "drive-up-lunge",
+        "superman",
+        "single-leg-glute-bridge",
+        "plank-shoulder-tap",
+        "tibialis-raise"
+      ]
     }
   }
 }
