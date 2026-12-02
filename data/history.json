@@ -75,6 +75,17 @@
         "plank-shoulder-tap",
         "tibialis-raise"
       ]
+    },
+    "2026-12-02": {
+      "title": "Patient Rhythm",
+      "format": "emom",
+      "ids": [
+        "single-leg-rdl",
+        "push-up",
+        "reverse-lunge",
+        "side-plank",
+        "tibialis-wall-raise"
+      ]
     }
   }
 }
