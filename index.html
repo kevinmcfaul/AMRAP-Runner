@@ -168,29 +168,15 @@
     position: fixed; left: 50%; bottom: 96px; transform: translateX(-50%); background: var(--ink); color: var(--paper);
     padding: 8px 16px; border-radius: 99px; font-size: 14px; font-weight: 600; z-index: 6;
   }
-  /* ---------- plan: stage, week strip, rest day, check-in */
+  /* ---------- check-in */
   .stage { margin: 18px 0 0; padding: 12px 14px; border-left: 6px solid var(--lane); background: var(--card); border-radius: 0 10px 10px 0; max-width: 60ch; }
-  .stage b { display: block; font: 800 22px/1.1 var(--display); letter-spacing: .01em; }
-  .stage p { margin: 4px 0 0; font-size: 15px; color: var(--muted); }
-  .stage ul { margin: 8px 0 0; padding-left: 18px; font-size: 15px; }
-  .week { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; margin: 14px 0 0; padding: 0; list-style: none; }
-  .week li { border: 1.5px solid var(--line); border-radius: 8px; padding: 6px 2px 7px; text-align: center; background: var(--card); min-width: 0; }
-  .week .d { display: block; font-weight: 700; font-size: 13px; }
-  .week .k { display: block; font-size: 11.5px; line-height: 1.2; color: var(--muted); margin-top: 2px; overflow-wrap: anywhere; }
-  .week li.session { border-color: var(--lane); }
-  .week li.session .k { color: var(--lane); font-weight: 600; }
-  .week li.today { border-color: var(--ink); box-shadow: 3px 3px 0 var(--hivis); }
-  .rest-card { margin-top: 22px; border: 2px solid var(--ink); border-radius: 10px; padding: 16px; background: var(--card); }
-  .rest-card h2 { margin: 0 0 6px; font: 800 28px/1 var(--display); }
-  .rest-card p { margin: 0 0 10px; max-width: 56ch; }
-  .rest-card ul { margin: 0 0 14px; padding-left: 20px; }
+  .stage ul { margin: 0; padding-left: 18px; font-size: 15px; }
   .checkin { margin-top: 14px; padding-top: 12px; border-top: 2px solid rgba(12,26,43,.35); display: grid; gap: 10px; }
   .checkin .group-label { margin-bottom: 6px; }
   .finish .chip { border-color: #0c1a2b; color: #0c1a2b; min-height: 38px; padding: 5px 12px; }
   .finish .chip[aria-pressed="true"] { background: #0c1a2b; color: #fff; }
   .pill-row { display: flex; flex-wrap: wrap; gap: 6px; }
   @media (max-width: 480px) {
-    .week .k { font-size: 10.5px; }
     .move { grid-template-columns: 84px 1fr auto; gap: 10px; }
     .bib .n { font-size: 44px; }
     .info h3 { font-size: 24px; }
@@ -203,15 +189,14 @@
 
 <script src="lib/exercises.js"></script>
 <script src="lib/generator.js"></script>
-<script src="lib/plan.js"></script>
+<script src="lib/athlete.js"></script>
 <script src="data/today.js"></script>
 <script>
 (function () {
   'use strict';
-  var GEN = window.AmrapGen, LIB = window.AMRAP_EXERCISES, TODAY = window.AMRAP_TODAY || null, PLAN_LIB = window.AmrapPlan;
-  var PLAN = TODAY && TODAY.plan ? TODAY.plan : null;      // absent in files published before planning existed
+  var GEN = window.AmrapGen, LIB = window.AMRAP_EXERCISES, TODAY = window.AMRAP_TODAY || null, ATH_LIB = window.AmrapAthlete;
+  var PLAN = TODAY && TODAY.plan ? TODAY.plan : null;      // today's trim from your effort log; absent in older files
   var ATH = TODAY && TODAY.athlete ? TODAY.athlete : {};
-  var REST = TODAY && TODAY.restDay ? TODAY.restDay : null;
   var DURATION = GEN.MINUTES * 60 * 1000;
 
   var PHASE_INFO = {
@@ -227,13 +212,6 @@
     power: { label: 'Power EMOM',  hint: 'One short, explosive set each minute with lots of rest. Move fast, reset between reps, stop when the speed drops.' }
   };
   var SORE = ['None', 'Mild', 'Moderate', 'High'];
-  var KIND_LABEL = { session: 'Strength', rest: 'Rest', long: 'Long run', hard: 'Hard run', race: 'Race' };
-  var KIND_NAME = { rest: 'Rest day', long: 'Long run day', hard: 'Hard run day', race: 'Race day' };
-  var MOBILITY = [
-    'An easy 20 to 30 minute walk.',
-    'Two minutes each of calf and hip flexor stretches.',
-    'Ten slow breaths lying on your back with your calves up on a chair.'
-  ];
   var SLOT_FILTERS = [
     { id: 'all', label: 'All' }, { id: 'single', label: 'Single-leg' }, { id: 'core', label: 'Core' },
     { id: 'lower', label: 'Both legs' }, { id: 'stab', label: 'Stability' }, { id: 'upper', label: 'Upper body' },
@@ -256,7 +234,7 @@
   var publishedKey = GEN.cfgKey(S.cfg);
   var publishedWorkout = TODAY ? TODAY.workout : null;
   var publishedDate = TODAY ? TODAY.date : localDate();
-  if (!publishedWorkout && !REST) {
+  if (!publishedWorkout) {
     publishedWorkout = GEN.generate({ exercises: LIB, cfg: S.cfg, recent: {} }, publishedDate + '|local|' + publishedKey);
     S.source = 'local-today';
   }
@@ -278,11 +256,11 @@
   // Check-ins that the daily Action has not seen yet shape any workout made on this device.
   function localMods() {
     var m = S.mods ? JSON.parse(JSON.stringify(S.mods)) : null;
-    if (!m || !PLAN_LIB) return m;
+    if (!m || !ATH_LIB) return m;
     var seen = {}; (ATH.log || []).forEach(function (e) { seen[e.date] = 1; });
     var fresh = readLog().filter(function (e) { return e.rpe != null && !seen[e.date] && e.date < localDate(); });
     if (!fresh.length) return m;
-    var r = PLAN_LIB.readiness(fresh, localDate());
+    var r = ATH_LIB.readiness(fresh, localDate());
     if (r.vol < 1) { m.vol = Math.round(m.vol * r.vol * 100) / 100; }
     if (r.light) { m.noImpact = true; m.allowPower = false; m.intensity = 'light'; }
     return m;
@@ -499,9 +477,8 @@
     var log = Object.keys(byDate).sort().slice(-30).map(function (d) { return byDate[d]; });
     var areas = S.cfg.flags.slice();
     S.checkin.flags.forEach(function (a) { if (areas.indexOf(a) < 0) areas.push(a); });
-    var until = PLAN_LIB ? PLAN_LIB.addDays(today, 14) : today;
+    var until = ATH_LIB ? ATH_LIB.addDays(today, 14) : today;
     return JSON.stringify({
-      planStart: ATH.planStart || (PLAN_LIB ? PLAN_LIB.mondayOf(today) : null),
       weakerSide: S.weaker || null,
       flags: areas.map(function (a) { return { area: a, until: until }; }),
       log: log
@@ -565,6 +542,9 @@
     var formats = GEN.FORMAT_CHOICES.map(function (f) {
       return '<button class="chip" data-act="format" data-v="' + f + '" aria-pressed="' + (S.cfg.format === f) + '"' + dis + '>' + FORMAT_INFO[f].label + '</button>';
     }).join('');
+    var foci = GEN.FOCUS.map(function (f) {
+      return '<button class="chip" data-act="focus" data-v="' + f + '" aria-pressed="' + (S.cfg.focus === f) + '"' + dis + '>' + GEN.FOCUS_LABEL[f] + '</button>';
+    }).join('');
     var phases = GEN.PHASES.map(function (p) {
       return '<button class="chip" data-act="phase" data-v="' + p + '" aria-pressed="' + (S.cfg.phase === p) + '"' + dis + '>' + PHASE_INFO[p].label + '</button>';
     }).join('');
@@ -586,11 +566,14 @@
     return '<details class="panel" id="filters"' + (S.filtersOpen === false ? '' : ' open') + '>' +
       '<summary>Adjust this workout</summary><div class="panel-body">' +
       (lock ? '<p class="locked-note">Filters are locked while the clock is going. Reset to change them.</p>' : '') +
+      '<div><p class="group-label">Style</p><div class="seg">' + foci + '</div><p class="hint">' + (S.cfg.focus === 'fullbody'
+        ? 'General full-body strength, not tuned for running: squat, hinge, push, pull, core and a loaded full-body movement. Best with a kettlebell or dumbbells, so tick them below. No single-leg requirement.'
+        : 'Built for runners: every workout has single-leg work and core, plus stability and prehab.') + '</p></div>' +
       '<div><p class="group-label">Format</p><div class="seg">' + formats + '</div><p class="hint">' + FORMAT_INFO[S.cfg.format].hint + '</p></div>' +
       '<div><p class="group-label">Where you are</p><div class="seg">' + phases + '</div><p class="hint">' + PHASE_INFO[S.cfg.phase].hint + '</p></div>' +
       '<div><p class="group-label">What you have</p><div class="chips"><span class="chip fixed">Bodyweight</span>' + eq + '</div></div>' +
       '<div><p class="group-label">How much</p><div class="seg">' + counts + '</div></div>' +
-      '<div><p class="group-label">Emphasis</p><div class="chips">' + focus + '</div><p class="hint">Every workout already has at least one single-leg movement and one core movement.</p></div>' +
+      (S.cfg.focus === 'fullbody' ? '' : '<div><p class="group-label">Emphasis</p><div class="chips">' + focus + '</div><p class="hint">Every workout already has at least one single-leg movement and one core movement.</p></div>') +
       '<div><p class="group-label">Anything flaring up?</p><div class="chips">' + flagChips + '</div><p class="hint">Removes the movements that load that area, and all jumping for any leg area. If it lasts more than a few days, see your physio.</p></div>' +
       '<div><p class="group-label">Weaker side</p><div class="seg">' + sideChips + '</div><p class="hint">One-sided movements start on this side. To keep it for the daily pick, use Copy profile update at the bottom.</p></div>' +
       '<div class="row-actions"><button class="btn primary" data-act="shuffle"' + dis + '>Shuffle</button>' +
@@ -663,33 +646,9 @@
     return '<div class="dock"><div class="dock-inner">' + left + main + side + '</div></div>';
   }
 
-  function renderPlan(showStage) {
-    if (!PLAN) return '';
-    var st = PLAN.stage, notes = (PLAN.notes || []).slice();
-    var html = '';
-    if (showStage && st) {
-      html += '<div class="stage"><b>' + esc(st.title) + '</b><p>' + esc(st.blurb) + '</p>' +
-        (notes.length ? '<ul>' + notes.map(function (n) { return '<li>' + esc(n) + '</li>'; }).join('') + '</ul>' : '') + '</div>';
-    }
-    if (PLAN.week) {
-      html += '<ol class="week" aria-label="This week">' + PLAN.week.map(function (d) {
-        var label = d.kind === 'session' ? (d.intensity === 'light' ? 'Light strength' : 'Strength') : KIND_LABEL[d.kind] || d.kind;
-        return '<li class="' + d.kind + (d.date === publishedDate ? ' today' : '') + '"' + (d.date === publishedDate ? ' aria-current="date"' : '') + '><span class="d">' + d.day + '</span><span class="k">' + label + '</span></li>';
-      }).join('') + '</ol>';
-    }
-    return html;
-  }
-
-  function renderRest() {
-    var ns = REST && REST.nextSession;
-    var next = ns ? '<p>Next strength session: <strong>' + ns.day + '</strong>' + (ns.intensity === 'light' ? ' (a light one)' : '') + '.</p>' : '';
-    return '<header><p class="lede">Return-to-run strength</p><h1>' + esc(KIND_NAME[REST && REST.kind] || 'Rest day') + '</h1>' +
-      '<ul class="facts"><li>' + esc(prettyDate(publishedDate)) + '</li><li><span class="badge">No workout today</span></li></ul>' +
-      '<p class="summary">' + esc(REST ? REST.reason : '') + '</p></header>' +
-      renderPlan(true) +
-      '<section class="rest-card"><h2>If you want to move</h2><ul>' + MOBILITY.map(function (m) { return '<li>' + esc(m) + '</li>'; }).join('') + '</ul>' + next +
-      '<div class="row-actions"><button class="btn primary" data-act="lightanyway">Do a light session anyway</button></div>' +
-      '<p class="hint">Short, no jumping, trimmed reps. Resting is part of the plan, so skipping it is fine.</p></section>';
+  function renderPlan() {
+    var notes = PLAN && PLAN.notes ? PLAN.notes : [];
+    return notes.length ? '<div class="stage"><ul>' + notes.map(function (n) { return '<li>' + esc(n) + '</li>'; }).join('') + '</ul></div>' : '';
   }
 
   function renderCheckin() {
@@ -762,21 +721,14 @@
   function render() {
     var active = document.activeElement && document.activeElement.id;
     var w = S.workout;
-    if (!w) {
-      var rapp = document.getElementById('app');
-      rapp.innerHTML = renderRest() + renderProfile() + renderLog() +
-        '<section class="section"><p class="small">This is general exercise guidance, not medical advice.</p></section>';
-      if (S.toast) flash(S.toast);
-      return;
-    }
     var badge = S.source === 'published' ? '<span class="badge">Published pick</span>'
       : S.source === 'shuffled' ? '<span class="badge local">Shuffled on this device</span>'
       : '<span class="badge local">Made in your browser</span>';
     var stale = (TODAY && S.source === 'published' && TODAY.date !== localDate()) ? '<li>Published for ' + esc(prettyDate(TODAY.date)) + '. Today\'s should land soon.</li>' : '';
     var html =
-      '<header><p class="lede">Return-to-run strength</p><h1>' + esc(w.title) + '</h1>' +
+      '<header><p class="lede">' + (S.cfg.focus === 'fullbody' ? 'Full-body strength' : 'Return-to-run strength') + '</p><h1>' + esc(w.title) + '</h1>' +
       '<ul class="facts"><li>' + esc(prettyDate(S.source === 'published' ? publishedDate : localDate())) + '</li><li>' + GEN.MINUTES + ' minute ' + GEN.FORMAT_LABEL[fmtOf(w)] + '</li><li>' + PHASE_INFO[S.cfg.phase].label + '</li><li>' + badge + '</li>' + stale + '</ul>' +
-      '<p class="summary">' + summaryHtml(w) + '</p>' + (startSide() && hasSides() ? '<p class="small">Start each one-sided movement on your ' + startSide() + ' side.</p>' : '') + renderPlan(true) + '</header>' +
+      '<p class="summary">' + summaryHtml(w) + '</p>' + (startSide() && hasSides() ? '<p class="small">Start each one-sided movement on your ' + startSide() + ' side.</p>' : '') + renderPlan() + '</header>' +
       renderClock() + renderFinish() + renderMoves() + renderControls() +
       '<section class="section"><h2>Before you start</h2><p>Three minutes: march in place for one minute, ten leg swings each side, ten air squats, then five slow reverse lunges each side. Pick loads that leave two reps in reserve every round or minute.</p>' +
       '<p class="small">This is general exercise guidance, not medical advice. If anything pinches (Achilles, shin, knee, hip), swap it with the arrow button and mention it to your physio.</p></section>' +
@@ -802,17 +754,13 @@
     else if (act === 'eq') { var i = c.equipment.indexOf(v); if (i >= 0) c.equipment.splice(i, 1); else c.equipment.push(v); applyConfig(c); }
     else if (act === 'count') { c.movements = Number(v); applyConfig(c); }
     else if (act === 'tog') { c[v] = !c[v]; applyConfig(c); }
+    else if (act === 'focus') { c.focus = v; applyConfig(c); }
     else if (act === 'flag') { var fi = c.flags.indexOf(v); if (fi >= 0) c.flags.splice(fi, 1); else c.flags.push(v); applyConfig(c); }
     else if (act === 'side') { S.weaker = v || null; try { localStorage.setItem('amrap-side-v1', v); } catch (e) {} render(); }
     else if (act === 'copyprofile') copyText(profileJson(), 'Profile copied');
     else if (act === 'rpe') { S.checkin.rpe = S.checkin.rpe === Number(v) ? null : Number(v); syncCheckin(); }
     else if (act === 'sore') { S.checkin.soreness = S.checkin.soreness === Number(v) ? null : Number(v); syncCheckin(); }
     else if (act === 'hurt') { var hi = S.checkin.flags.indexOf(v); if (hi >= 0) S.checkin.flags.splice(hi, 1); else S.checkin.flags.push(v); syncCheckin(); }
-    else if (act === 'lightanyway') {
-      S.mods = PLAN_LIB ? Object.assign({}, PLAN_LIB.OPTIONAL) : null;
-      S.workout = GEN.generate(ctx(), 'optional|' + publishedDate + '|' + Math.random().toString(36).slice(2));
-      S.source = 'shuffled'; S.swaps = 0; S.n = 0; S.missed = []; S.saved = false; S.remain = DURATION; S.checkin = blankCheckin(); render();
-    }
     else if (act === 'shuffle') shuffle();
     else if (act === 'today') backToPublished();
     else if (act === 'copy') copy();

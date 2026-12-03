@@ -12,7 +12,7 @@ const ids = new Set();
 for (const e of exercises) {
   if (ids.has(e.id)) fail('duplicate id ' + e.id);
   ids.add(e.id);
-  if (!['single', 'lower', 'push', 'pull', 'core', 'cond', 'stab'].includes(e.slot)) fail(`${e.id}: bad slot`);
+  if (!['single', 'lower', 'push', 'pull', 'core', 'cond', 'stab', 'full'].includes(e.slot)) fail(`${e.id}: bad slot`);
   if (!Array.isArray(e.r) || e.r.length !== 3 || !(e.r[0] <= e.r[1] && e.r[1] <= e.r[2])) fail(`${e.id}: reps must be 3 ascending numbers`);
   if (!['reps', 'sec', 'steps'].includes(e.u)) fail(`${e.id}: bad unit`);
   if (!e.cue) fail(`${e.id}: missing cue`);
@@ -121,17 +121,15 @@ assert.deepStrictEqual(
 );
 
 // every movement actually shows up in generated workouts
-exercises.forEach((e) => { if (!seen.has(e.id)) fail(`${e.id} never appeared in ${total} generated workouts`); });
 
 // ---- pain flags, plan modifiers
 {
-  const Plan = require('../lib/plan.js');
   const A = Gen.AREAS;
   let n = 0;
   for (let m = 0; m < 1 << A.length; m += 3) {
     const flags = A.filter((_, i) => (m >> i) & 1);
     for (const phase of Gen.PHASES) for (const equipment of [[], Gen.EQUIPMENT]) for (const format of Gen.FORMAT_CHOICES) {
-      for (const plan of [undefined, Plan.OPTIONAL, { vol: 0.6, singlePref: 'always', allowPower: false }]) {
+      for (const plan of [undefined, { vol: 0.7, noImpact: true, allowPower: false }, { vol: 0.6, singlePref: 'always', allowPower: false }]) {
         const cfg = Gen.normalizeConfig({ phase, equipment, format, flags });
         let w;
         try { w = Gen.generate({ exercises, cfg, recent: {}, plan }, 'f' + m + phase); } catch (e) { fail(`flags ${flags} ${phase} ${format}: ${e.message}`); continue; }
@@ -156,43 +154,43 @@ exercises.forEach((e) => { if (!seen.has(e.id)) fail(`${e.id} never appeared in 
   if (Gen.cfgKey(Gen.normalizeConfig({ flags: ['knee'] })) === Gen.cfgKey(Gen.normalizeConfig({}))) fail('flags missing from cfgKey');
   console.log(`${n} flag and plan-modifier workouts checked.`);
 
-  // ---- weekly layout and blocks
-  const sch = Plan.normalizeSchedule({ sessionsPerWeek: 3, longRunDay: 'Sat', hardRunDays: ['Tue'] });
-  const pl = Plan.normalizePlan({});
-  const ctx = { schedule: sch, plan: pl, planStart: '2026-11-16' };
-  const stages = [];
-  for (let w = 0; w < 10; w++) {
-    const mon = Plan.addDays('2026-11-16', w * 7);
-    const wk = Plan.planWeek(mon, ctx);
-    const sess = wk.days.filter((d) => d.kind === 'session');
-    const st = Plan.stageFor(pl, mon, '2026-11-16').id;
-    stages.push(st);
-    const want = st === 'deload' ? 2 : 3;
-    if (sess.length !== want) fail(`week ${w} (${st}) has ${sess.length} sessions`);
-    wk.days.forEach((d, i) => { if (d.kind === 'session' && (i === 5 || i === 1)) fail('session on a run day'); });
-    const idx = sess.map((d) => wk.days.indexOf(d));
-    idx.forEach((a) => idx.forEach((b) => { if (a !== b && (Math.abs(a - b) === 1 || Math.abs(a - b) === 6) && sess.length < 4) fail('back-to-back sessions'); }));
-    if (st === 'deload' && sess.some((d) => d.intensity !== 'light')) fail('deload session not light');
-    if (wk.days[4].kind === 'session' && wk.days[4].intensity !== 'light') fail('day before the long run is not light');
-    assert.deepStrictEqual(wk, Plan.planWeek(mon, ctx));
+  // ---- effort log and flags
+  const Ath = require('../lib/athlete.js');
+  assert.strictEqual(Ath.readiness([{ date: '2026-11-17', rpe: 9, soreness: 1 }], '2026-11-18').light, true);
+  assert.strictEqual(Ath.readiness([{ date: '2026-11-17', rpe: 8, soreness: 0 }], '2026-11-18').vol, 0.85);
+  assert.strictEqual(Ath.readiness([{ date: '2026-11-18', rpe: 10 }], '2026-11-18').vol, 1, 'same-day entries are ignored');
+  const easy = [1, 2, 3].map((i) => ({ date: Ath.addDays('2026-11-10', i), rpe: 4, soreness: 0 }));
+  assert.strictEqual(Ath.readiness(easy, '2026-11-15').suggestUp, true);
+  assert.deepStrictEqual(Ath.activeFlags([{ area: 'calf', until: '2026-11-01' }, 'knee', { area: 'hip', until: '2026-12-01' }], '2026-11-10'), ['knee', 'hip']);
+
+  // ---- full body style
+  let fb = 0;
+  for (const phase of Gen.PHASES) for (const equipment of [[], ['kettlebell'], ['dumbbell'], ['kettlebell', 'dumbbell'], Gen.EQUIPMENT]) {
+    for (const format of Gen.FORMAT_CHOICES) for (const movements of [4, 5]) for (const flags of [[], ['knee'], ['shoulder', 'back']]) {
+      const cfg = Gen.normalizeConfig({ focus: 'fullbody', phase, equipment, format, movements, flags });
+      for (let i = 0; i < 6; i++) {
+        let w;
+        try { w = Gen.generate({ exercises, cfg, recent: {} }, `fb${i}${phase}`); } catch (e) { fail(`fullbody ${phase} ${equipment} ${format}: ${e.message}`); continue; }
+        fb++;
+        w.moves.forEach((m) => seen.add(m.id));
+        for (let k = 0; k < w.moves.length; k++) {
+          const sp = Gen.validate(Gen.swap(w, k, { exercises, cfg, recent: {} }, 1), cfg, exercises);
+          if (sp.length) fail(`fullbody swap ${k}: ${sp.join(', ')}`);
+        }
+        const probs = Gen.validate(w, cfg, exercises);
+        if (probs.length) fail(`fullbody ${phase} ${format}: ${probs.join(', ')}`);
+        if (w.focus !== 'fullbody') fail('fullbody workout not tagged');
+      }
+    }
   }
-  assert.deepStrictEqual(stages, ['base', 'base', 'base', 'base', 'deload', 'build', 'build', 'build', 'build', 'deload'], 'block order');
-  const race = Plan.normalizePlan({ raceDate: '2027-01-30' });
-  const rs = (d) => Plan.stageFor(race, d, '2026-11-16').id;
-  assert.strictEqual(rs('2026-11-30'), 'base');
-  assert.strictEqual(rs('2026-12-10'), 'maintain');
-  assert.strictEqual(rs('2027-01-25'), 'taper');
-  assert.strictEqual(rs('2027-01-30'), 'race');
-  assert.strictEqual(rs('2027-02-03'), 'recovery');
-  const rd = Plan.planDay('2026-11-17', ctx, {});
-  if (!rd.restDay) fail('hard run day should be a rest day for strength');
-  // readiness
-  assert.strictEqual(Plan.readiness([{ date: '2026-11-17', rpe: 9, soreness: 1 }], '2026-11-18').light, true);
-  assert.strictEqual(Plan.readiness([{ date: '2026-11-17', rpe: 8, soreness: 0 }], '2026-11-18').vol, 0.85);
-  assert.strictEqual(Plan.readiness([{ date: '2026-11-18', rpe: 10 }], '2026-11-18').vol, 1, 'same-day entries are ignored');
-  const easy = [1, 2, 3].map((i) => ({ date: Plan.addDays('2026-11-10', i), rpe: 4, soreness: 0 }));
-  assert.strictEqual(Plan.readiness(easy, '2026-11-15').suggestUp, true);
-  assert.deepStrictEqual(Plan.activeFlags([{ area: 'calf', until: '2026-11-01' }, 'knee', { area: 'hip', until: '2026-12-01' }], '2026-11-10'), ['knee', 'hip']);
+  const loaded = Gen.normalizeConfig({ focus: 'fullbody', phase: 'building', equipment: ['kettlebell', 'dumbbell'], format: 'amrap' });
+  let withWeights = 0;
+  for (let i = 0; i < 100; i++) if (Gen.generate({ exercises, cfg: loaded, recent: {} }, 'l' + i).moves.some((m) => m.uses)) withWeights++;
+  if (withWeights < 95) fail(`full body with weights used a weight only ${withWeights}/100 times`);
+  const runCfg = Gen.normalizeConfig({ phase: 'ready', equipment: Gen.EQUIPMENT });
+  for (let i = 0; i < 200; i++) if (Gen.generate({ exercises, cfg: runCfg, recent: {} }, 'r' + i).moves.some((m) => m.slot === 'full')) fail('run-specific workout used a full-body movement');
+  if (Gen.cfgKey(Gen.normalizeConfig({ focus: 'fullbody' })) === Gen.cfgKey(Gen.normalizeConfig({}))) fail('focus missing from cfgKey');
+  console.log(`${fb} full body workouts checked.`);
 
   // ---- generate.js end to end on a throwaway folder
   const fs = require('fs'), os = require('os'), path = require('path'), cp = require('child_process');
@@ -202,26 +200,27 @@ exercises.forEach((e) => { if (!seen.has(e.id)) fail(`${e.id} never appeared in 
   fs.writeFileSync(path.join(dir, 'data', 'athlete.json'), JSON.stringify({ weakerSide: 'left', flags: [{ area: 'knee', until: '2099-01-01' }], log: [] }));
   const run = (date, env) => cp.execFileSync('node', [path.join(__dirname, 'generate.js')], { env: Object.assign({}, process.env, { AMRAP_ROOT: dir, AMRAP_DATE: date }, env), encoding: 'utf8' });
   const today = () => JSON.parse(fs.readFileSync(path.join(dir, 'data', 'today.json'), 'utf8'));
-  run('2026-11-17');
-  if (today().workout !== null || !today().restDay) fail('hard run day did not produce a rest day');
   run('2026-11-18');
   const t1 = today();
   if (!t1.workout || t1.workout.startSide !== 'left') fail('session day missing workout or start side');
   if (t1.config.flags.join() !== 'knee') fail('athlete flags not applied');
-  const before = fs.readFileSync(path.join(dir, 'data', 'today.json'), 'utf8');
-  run('2026-11-18');
+    run('2026-11-18');
   assert.strictEqual(today().workout.seed, t1.workout.seed, 'second run keeps the same workout');
   fs.writeFileSync(path.join(dir, 'data', 'athlete.json'), JSON.stringify({ weakerSide: 'left', flags: [{ area: 'knee', until: '2099-01-01' }], log: [{ date: '2026-11-17', rpe: 9, soreness: 1 }] }));
   run('2026-11-18');
   assert.strictEqual(today().workout.seed, t1.workout.seed, 'logging effort must not replace the published workout');
   run('2026-11-18', { REROLL: 'true' });
   if (today().workout.seed === t1.workout.seed) fail('reroll did not change the workout');
-  run('2026-11-21', { REROLL: 'true' });
-  if (!today().optional || !today().workout) fail('reroll on a rest day should make an optional session');
-  if (today().workout.intensity !== 'light') fail('optional session should be light');
+  run('2026-11-19', { FOCUS: 'fullbody', EQUIPMENT: 'kettlebell' });
+  if (today().workout.focus !== 'fullbody') fail('FOCUS override ignored');
+  fs.writeFileSync(path.join(dir, 'data', 'athlete.json'), JSON.stringify({ log: [{ date: '2026-11-19', rpe: 9, soreness: 1 }] }));
+  run('2026-11-20', { REROLL: 'true' });
+  if (today().workout.intensity !== 'light') fail('a hard last session should give a trimmed workout');
   fs.rmSync(dir, { recursive: true, force: true });
-  console.log('Planner and generate.js integration checks done.');
+  console.log('Effort log and generate.js integration checks done.');
 }
+
+exercises.forEach((e) => { if (!seen.has(e.id)) fail(`${e.id} never appeared in ${total} generated workouts`); });
 
 const pct = (f) => ((stats[f].ok / stats[f].n) * 100).toFixed(1);
 console.log(`${total} workouts generated. In spec: AMRAP ${pct('amrap')}%, EMOM ${pct('emom')}%, Power EMOM ${pct('power')}%. Adjacent same-region neighbours: ${adjacentSame}.`);

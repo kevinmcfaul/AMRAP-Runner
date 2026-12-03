@@ -21,70 +21,15 @@
         "side-lying-leg-raise"
       ]
     },
-    "2026-11-20": {
-      "title": "Smooth Clock",
-      "format": "emom",
-      "ids": [
-        "single-leg-rdl",
-        "fast-push-up",
-        "split-squat",
-        "russian-twist",
-        "psoas-march"
-      ]
-    },
-    "2026-11-22": {
-      "title": "Calm Rhythm",
-      "format": "emom",
-      "ids": [
-        "lateral-lunge",
-        "prone-ytw",
-        "speed-split-squat",
-        "bicycle-crunch",
-        "high-knee-march"
-      ]
-    },
-    "2026-11-25": {
-      "title": "Steady Rhythm",
-      "format": "emom",
-      "ids": [
-        "curtsy-lunge",
-        "plank-up-down",
-        "slow-mountain-climber",
-        "squat-calf-raise",
-        "shadow-boxing"
-      ]
-    },
-    "2026-11-27": {
-      "title": "Tempo Base",
-      "format": "amrap",
-      "ids": [
-        "lateral-lunge",
-        "prone-ytw",
-        "reverse-crunch",
-        "wall-sit",
-        "step-jack"
-      ]
-    },
-    "2026-11-29": {
-      "title": "Smooth Metronome",
+    "2026-12-02": {
+      "title": "Tidy Clock",
       "format": "emom",
       "ids": [
         "drive-up-lunge",
-        "superman",
-        "single-leg-glute-bridge",
-        "plank-shoulder-tap",
+        "plank-up-down",
+        "plank",
+        "good-morning",
         "tibialis-raise"
-      ]
-    },
-    "2026-12-02": {
-      "title": "Patient Rhythm",
-      "format": "emom",
-      "ids": [
-        "single-leg-rdl",
-        "push-up",
-        "reverse-lunge",
-        "side-plank",
-        "tibialis-wall-raise"
       ]
     }
   }

@@ -1,15 +1,15 @@
 #!/usr/bin/env node
 /*
- * Generates today's plan: a workout on session days, a rest-day note on the others.
+ * Generates today's workout.
  *
  *   node scripts/generate.js            today (no-op if already generated with the same settings)
  *   node scripts/generate.js --reroll   force a brand-new workout for today
  *
  * Overrides (used by the GitHub Action's "Run workflow" form), all optional:
  *   FORMAT=mix|amrap|emom|power   PHASE=easing|building|ready   EQUIPMENT=dumbbell,band   MOVEMENTS=4|5
- *   DOUBLE_SINGLE=true  DOUBLE_CORE=true  FLAGS=knee,calf  WEAKER_SIDE=left|right  REROLL=true
+ *   FOCUS=run|fullbody  DOUBLE_SINGLE=true  DOUBLE_CORE=true  FLAGS=knee,calf  WEAKER_SIDE=left|right  REROLL=true
  *
- * Reads:  config.json, data/athlete.json (pain flags, weaker side, effort log, block start)
+ * Reads:  config.json, data/athlete.json (pain flags, weaker side, effort log)
  * Writes: data/today.json, data/today.js (loaded by the page), data/history.json, TODAY.md
  *
  * Test hooks: AMRAP_ROOT (project folder), AMRAP_DATE (YYYY-MM-DD).
@@ -19,13 +19,12 @@ const path = require('path');
 const root = process.env.AMRAP_ROOT || path.join(__dirname, '..');
 const exercises = require('../lib/exercises.js');
 const Gen = require('../lib/generator.js');
-const Plan = require('../lib/plan.js');
+const Athlete = require('../lib/athlete.js');
 
 const p = (...a) => path.join(root, ...a);
 const readJson = (file, fallback) => {
   try { return JSON.parse(fs.readFileSync(file, 'utf8')); } catch (e) { return fallback; }
 };
-const KIND = { session: 'Strength', rest: 'Rest', long: 'Long run', hard: 'Hard run', race: 'Race' };
 const list = (s) => String(s).split(/[,\s]+/).filter(Boolean).map((x) => x.toLowerCase());
 
 const fileCfg = readJson(p('config.json'), {});
@@ -39,6 +38,7 @@ const date = process.env.AMRAP_DATE ||
 const overrides = {};
 if (env.FORMAT) overrides.format = env.FORMAT.trim().toLowerCase();
 if (env.PHASE) overrides.phase = env.PHASE.trim();
+if (env.FOCUS) overrides.focus = env.FOCUS.trim().toLowerCase();
 if (env.EQUIPMENT !== undefined && env.EQUIPMENT.trim() !== '') overrides.equipment = list(env.EQUIPMENT);
 if (env.MOVEMENTS) overrides.movements = Number(env.MOVEMENTS);
 if (env.DOUBLE_SINGLE) overrides.doubleSingle = env.DOUBLE_SINGLE === 'true';
@@ -46,7 +46,7 @@ if (env.DOUBLE_CORE) overrides.doubleCore = env.DOUBLE_CORE === 'true';
 
 // Flags: config.json, plus anything in data/athlete.json that has not expired, plus the form.
 const flags = [];
-[].concat(fileCfg.flags || [], Plan.activeFlags(athleteFile.flags, date), env.FLAGS ? list(env.FLAGS) : [])
+[].concat(fileCfg.flags || [], Athlete.activeFlags(athleteFile.flags, date), env.FLAGS ? list(env.FLAGS) : [])
   .forEach((f) => { const a = typeof f === 'string' ? f : f && f.area; if (a && flags.indexOf(a) < 0) flags.push(a); });
 overrides.flags = flags;
 
@@ -57,51 +57,29 @@ const weakerSide = ['left', 'right'].includes(String(env.WEAKER_SIDE || '').toLo
   ? env.WEAKER_SIDE.toLowerCase()
   : ['left', 'right'].includes(athleteFile.weakerSide) ? athleteFile.weakerSide : null;
 
-// ---- plan
-const schedule = Plan.normalizeSchedule(fileCfg.schedule);
-const plan = Plan.normalizePlan(fileCfg.plan);
+// ---- effort log -> today's modifiers
 const existing = readJson(p('data', 'today.json'), null);
-const planStart = plan.startDate || (Plan.isISO(athleteFile.planStart) ? athleteFile.planStart : null) ||
-  (existing && existing.planStart) || Plan.mondayOf(date);
-const planCtx = { schedule, plan, planStart };
-const log = (Array.isArray(athleteFile.log) ? athleteFile.log : []).filter((e) => e && Plan.isISO(e.date)).slice(-30);
-const day = Plan.planDay(date, planCtx, { log });
+const log = (Array.isArray(athleteFile.log) ? athleteFile.log : []).filter((e) => e && Athlete.isISO(e.date)).slice(-30);
+const ready = Athlete.readiness(log, date);
+const mods = Athlete.modifiers(ready);
 const reroll = process.argv.includes('--reroll') || env.REROLL === 'true';
 
-const athleteOut = { planStart, weakerSide, flags: Plan.activeFlags(athleteFile.flags, date), log };
-const planOut = {
-  stage: day.stage, sessionsThisWeek: day.sessionsThisWeek, notes: day.notes, suggestUp: day.suggestUp,
-  modifiers: day.modifiers, week: day.week, kind: day.kind,
-};
+const athleteOut = { weakerSide, flags: Athlete.activeFlags(athleteFile.flags, date), log };
+const planOut = { notes: ready.notes, suggestUp: ready.suggestUp, modifiers: mods };
 // Everything that should trigger a fresh workout when it changes. Effort-log changes do not,
 // so logging a session never swaps out the workout you are about to do.
-const signature = key + '#' + JSON.stringify([schedule, plan, planStart, weakerSide]);
+const signature = key + '#' + JSON.stringify([weakerSide]);
 
 if (existing && existing.date === date && existing.signature === signature && !reroll) {
-  console.log(`Plan for ${date} already generated. Nothing to do.`);
+  console.log(`Workout for ${date} already generated. Nothing to do.`);
   existing.athlete = athleteOut;
   writeBrowserFile(existing);
   process.exit(0);
 }
 
-const base = { date, timezone: tz, generatedAt: new Date().toISOString(), trigger: env.GITHUB_EVENT_NAME || 'local', config: cfg, cfgKey: key, signature, planStart, plan: planOut, athlete: athleteOut };
-
 fs.mkdirSync(p('data'), { recursive: true });
 
-// ---- rest day
-if (day.restDay && !reroll) {
-  const payload = Object.assign(base, {
-    salt: '', recent: {}, lastFormat: null, workout: null,
-    restDay: { kind: day.kind, reason: day.reason, nextSession: day.nextSession },
-  });
-  fs.writeFileSync(p('data', 'today.json'), JSON.stringify(payload, null, 2) + '\n');
-  writeBrowserFile(payload);
-  fs.writeFileSync(p('TODAY.md'), toMarkdown(payload));
-  console.log(`Rest day ${date}: ${day.reason}`);
-  process.exit(0);
-}
-
-// ---- session day (or a manual reroll on a rest day, which makes an optional light session)
+// ---- workout
 const history = readJson(p('data', 'history.json'), { days: {} });
 const priorDates = Object.keys(history.days).filter((d) => d < date).sort();
 const recent = {};
@@ -110,7 +88,6 @@ const lastFormat = priorDates.length ? history.days[priorDates[priorDates.length
 
 const salt = reroll ? Date.now().toString(36) : existing && existing.date === date ? existing.salt || '' : '';
 const seed = `${date}|${salt}|${key}`;
-const mods = day.restDay ? Plan.OPTIONAL : day.modifiers;
 const workout = Gen.generate({ exercises, cfg, recent, lastFormat, plan: mods, weakerSide }, seed);
 
 const problems = Gen.validate(workout, cfg, exercises, mods);
@@ -119,12 +96,10 @@ if (problems.length) {
   process.exit(1);
 }
 
-const payload = Object.assign(base, { salt, recent, lastFormat: lastFormat || null, workout });
-if (day.restDay) {
-  payload.optional = true;
-  payload.plan = Object.assign({}, planOut, { modifiers: mods });
-  payload.restDay = { kind: day.kind, reason: day.reason, nextSession: day.nextSession };
-}
+const payload = {
+  date, timezone: tz, generatedAt: new Date().toISOString(), trigger: env.GITHUB_EVENT_NAME || 'local',
+  salt, config: cfg, cfgKey: key, signature, plan: planOut, athlete: athleteOut, recent, lastFormat: lastFormat || null, workout,
+};
 fs.writeFileSync(p('data', 'today.json'), JSON.stringify(payload, null, 2) + '\n');
 writeBrowserFile(payload);
 
@@ -146,34 +121,18 @@ function mmss(s) {
   return `${Math.floor(s / 60)}:${String(Math.round(s % 60)).padStart(2, '0')}`;
 }
 
-function weekLine(pl) {
-  return pl.plan.week
-    .map((d) => `${d.date === pl.date ? '**' + d.day + '**' : d.day} ${d.kind === 'session' && d.intensity === 'light' ? 'Light strength' : KIND[d.kind]}`)
-    .join(' | ');
-}
-
 function toMarkdown(pl) {
   const head = [];
-  if (pl.plan && pl.plan.stage) {
-    head.push(`_${pl.plan.stage.title}. ${pl.plan.stage.blurb}_`, '');
-    (pl.plan.notes || []).forEach((n) => head.push(`- ${n}`));
-    if ((pl.plan.notes || []).length) head.push('');
-  }
+  ((pl.plan && pl.plan.notes) || []).forEach((n) => head.push(`- ${n}`));
+  if (head.length) head.push('');
   const foot = [];
-  if (pl.plan && pl.plan.week) foot.push('', `This week: ${weekLine(pl)}`);
   if (pl.athlete && pl.athlete.flags.length) foot.push('', `Working around: ${pl.athlete.flags.join(', ')}.`);
-
-  if (!pl.workout) {
-    const ns = pl.restDay.nextSession;
-    return ['# Rest day', '', `**${pl.date}**. ${pl.restDay.reason}`, '', ...head,
-      ns ? `Next strength session: ${ns.day} ${ns.date}${ns.intensity === 'light' ? ' (light)' : ''}.` : '', ...foot, ''].join('\n');
-  }
 
   const w = pl.workout;
   const phaseName = { easing: 'Easing back', building: 'Building', ready: 'Ready' }[w.phase];
   const label = Gen.FORMAT_LABEL[w.format];
-  const lines = [`# ${w.title}`, '', `**${pl.date}**. ${w.minutes} minute ${label}, ${phaseName} phase${w.intensity === 'light' ? ', light day' : ''}.`, '', ...head];
-  if (pl.optional) lines.push('_Rest day, so this is an optional light session._', '');
+  const style = w.focus === 'fullbody' ? 'full body, ' : '';
+  const lines = [`# ${w.title}`, '', `**${pl.date}**. ${w.minutes} minute ${label}, ${style}${phaseName} phase${w.intensity === 'light' ? ', trimmed' : ''}.`, '', ...head];
 
   if (w.format === 'amrap') {
     lines.push('Work through the list in order with no planned rest, then start again. Count rounds and reps until the clock hits zero.', '');
