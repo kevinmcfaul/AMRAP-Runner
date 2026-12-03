@@ -31,6 +31,17 @@
         "good-morning",
         "tibialis-raise"
       ]
+    },
+    "2026-12-03": {
+      "title": "Crisp Spark",
+      "format": "power",
+      "ids": [
+        "drive-up-lunge",
+        "plank-up-down",
+        "bird-dog",
+        "quick-calf-raise",
+        "high-knee-march"
+      ]
     }
   }
 }
