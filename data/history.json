@@ -42,6 +42,17 @@
         "quick-calf-raise",
         "high-knee-march"
       ]
+    },
+    "2026-12-04": {
+      "title": "Early Rhythm",
+      "format": "emom",
+      "ids": [
+        "single-leg-calf-raise",
+        "superman",
+        "bicycle-crunch",
+        "hamstring-walkout",
+        "clamshell"
+      ]
     }
   }
 }

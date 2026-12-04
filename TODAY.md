@@ -1,15 +1,15 @@
-# Crisp Spark
+# Early Rhythm
 
-**2026-12-03**. 20 minute Power EMOM, Easing back phase.
+**2026-12-04**. 20 minute EMOM, Easing back phase.
 
-Every minute on the minute, one short explosive set. Move fast, reset fully between reps, and rest for the rest of the minute. Stop a set early if the reps slow down. 5 movements, 4 times through.
+Every minute on the minute, do the next movement. Whatever time is left in the minute is your rest. 5 movements, 4 times through.
 
-1. **3 reps each side** Reverse lunge to knee drive (single-leg). Minutes 1, 6, 11, 16. Step back, then drive up fast and lift the knee to hip height. Control the landing on one foot.
-2. **9 reps** Plank up-down. Minutes 2, 7, 12, 17. Total reps. Forearms to hands and back, alternate the lead arm.
-3. **3 reps each side** Bird dog (core). Minutes 3, 8, 13, 18. Reach long, hips level, pause at full extension.
-4. **10 reps** Quick calf raise. Minutes 4, 9, 14, 19. Spring up onto the toes, lower for two counts. Stay springy but do not bounce.
-5. **30 reps** High-knee march. Minutes 5, 10, 15, 20. Total steps. Drive the knee up, swing the opposite arm.
+1. **6 reps each side** Single-leg calf raise (single-leg). Minutes 1, 6, 11, 16. Full range, pause at the top, lower for two counts. Hold a wall for balance.
+2. **15 reps** Superman raise. Minutes 2, 7, 12, 17. Lift the arms and legs together, pause for a beat.
+3. **24 reps** Bicycle crunch (core). Minutes 3, 8, 13, 18. Total reps. Slow and controlled, elbow toward the opposite knee.
+4. **6 reps** Hamstring walkout. Minutes 4, 9, 14, 19. Bridge up, walk the heels out and back, hips stay high.
+5. **6 reps each side** Clamshell (stability). Minutes 5, 10, 15, 20. Side-lying, knees bent, lift the top knee without rolling the pelvis back. Add a band above the knees to progress.
 
-61 reps in one pass through the list (holds not counted). Score yourself by the minutes you finished the full set.
+69 reps in one pass through the list (holds not counted). Score yourself by the minutes you finished the full set.
 
 _Not medical advice. If anything pinches, skip it and ask your physio._
