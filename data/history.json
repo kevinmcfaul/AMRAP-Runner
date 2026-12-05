@@ -53,6 +53,17 @@
         "hamstring-walkout",
         "clamshell"
       ]
+    },
+    "2026-12-05": {
+      "title": "Tempo Loop",
+      "format": "amrap",
+      "ids": [
+        "curtsy-lunge",
+        "fast-push-up",
+        "dead-bug",
+        "speed-squat",
+        "tibialis-wall-raise"
+      ]
     }
   }
 }
