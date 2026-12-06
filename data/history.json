@@ -64,6 +64,17 @@
         "speed-squat",
         "tibialis-wall-raise"
       ]
+    },
+    "2026-12-06": {
+      "title": "Even Interval",
+      "format": "emom",
+      "ids": [
+        "speed-split-squat",
+        "superman",
+        "heel-tap",
+        "sumo-squat",
+        "tibialis-raise"
+      ]
     }
   }
 }

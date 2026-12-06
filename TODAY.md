@@ -1,15 +1,15 @@
-# Tempo Loop
+# Even Interval
 
-**2026-12-05**. 20 minute AMRAP, Easing back phase.
+**2026-12-06**. 20 minute EMOM, Easing back phase.
 
-Work through the list in order with no planned rest, then start again. Count rounds and reps until the clock hits zero.
+Every minute on the minute, do the next movement. Whatever time is left in the minute is your rest. 5 movements, 4 times through.
 
-1. **6 reps each side** Curtsy lunge (single-leg). Step behind and across, keep the front knee stacked over the ankle.
-2. **6 reps** Fast push-up. Lower for two counts, press up as fast as you can. Drop to the knees if form slips.
-3. **6 reps each side** Dead bug (core). Low back stays on the floor. Opposite arm and leg lower together.
-4. **10 reps** Speed squat. Drop under control, then stand up as fast as you can and rise onto the toes.
-5. **15 reps** Tibialis wall raise (stability). Back against a wall, feet about 40 cm out, heels down, pull the toes up toward the shins.
+1. **6 reps each side** Speed split squat (single-leg). Minutes 1, 6, 11, 16. Lower for two counts, then drive up as fast as you can without leaving the floor.
+2. **15 reps** Superman raise. Minutes 2, 7, 12, 17. Lift the arms and legs together, pause for a beat.
+3. **24 reps** Heel tap (core). Minutes 3, 8, 13, 18. Total taps. Shoulders slightly off the floor, side-bend to each heel.
+4. **15 reps** Sumo squat. Minutes 4, 9, 14, 19. Wide stance, toes turned out, knees follow the toes.
+5. **19 reps** Tibialis raise (stability). Minutes 5, 10, 15, 20. Seated with the heels on the floor, lift the toes toward the shins, lower slowly.
 
-One round takes about 3:04, so aim for roughly 6 rounds. That is 55 reps per round (holds not counted).
+85 reps in one pass through the list (holds not counted). Score yourself by the minutes you finished the full set.
 
 _Not medical advice. If anything pinches, skip it and ask your physio._
