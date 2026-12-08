@@ -86,6 +86,17 @@
         "explosive-bridge",
         "step-jack"
       ]
+    },
+    "2026-12-08": {
+      "title": "Quick Strike",
+      "format": "power",
+      "ids": [
+        "speed-split-squat",
+        "fast-push-up",
+        "heel-tap",
+        "quick-calf-raise",
+        "step-jack"
+      ]
     }
   }
 }
