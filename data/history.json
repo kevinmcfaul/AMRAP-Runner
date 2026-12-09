@@ -42,6 +42,17 @@
         "tibialis-wall-raise",
         "bear-crawl"
       ]
+    },
+    "2026-12-09": {
+      "title": "Quiet Rhythm",
+      "format": "emom",
+      "ids": [
+        "reverse-lunge",
+        "prone-ytw",
+        "plank",
+        "hamstring-walkout",
+        "short-foot"
+      ]
     }
   }
 }
