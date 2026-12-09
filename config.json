@@ -7,5 +7,6 @@
   "doubleSingle": false,
   "doubleCore": false,
   "flags": [],
-  "focus": "run"
+  "focus": "run",
+  "intensity": "medium"
 }

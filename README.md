@@ -15,6 +15,19 @@ By default (`"format": "mix"`) each day gets one of the three, weighted toward A
 - **Run-specific** (default): built for a runner returning to running. Every workout has single-leg work and core, plus stability and prehab.
 - **Full body**: general strength, not tuned for running. Each workout has a squat or lunge, a push, a pull, core and a loaded full-body movement (cleans, snatches, get-ups, windmills, high pulls, clean and press, devil press), with kettlebell and dumbbell movements favoured when you have them. There is no single-leg requirement. Pick it with the **Style** chips on the page, `"focus": "fullbody"` in `config.json`, or the Focus option when you run the workflow by hand. It works with all three formats and with the phase, equipment and pain-flag settings.
 
+## Intensity
+
+Easy, Medium, Hard or Extra hard, chosen with the **Intensity** chips or `"intensity"` in `config.json` (`easy`, `medium`, `hard`, `extreme`). It is separate from Phase, which controls which movements are allowed.
+
+| Level | AMRAP | EMOM and Power EMOM |
+| --- | --- | --- |
+| Easy | about 25% fewer reps per round | sets fill about 75% as much of the minute, so more rest |
+| Medium | standard | standard |
+| Hard | about 20% more reps | sets fill about 15% more of the minute |
+| Extra hard | about 40% more reps | sets fill about 30% more of the minute, so little rest |
+
+Pick the weight to match: light for Easy, challenging for Hard, heavy for Extra hard. It stacks with the automatic trim after a very hard session, so an Extra hard day after a hard effort is still pulled back.
+
 ## Working around pain, your weaker side and effort
 
 - **Anything flaring up.** Tap the areas (calf, Achilles, foot, shin, knee, hip, hamstring, back, shoulder) under *Adjust this workout*. Movements that load that area are removed, any leg area also removes all jumping, and a few helpful movements are favoured. It is a guardrail, not a diagnosis. Pain that lasts more than a few days is one for your physio.
@@ -63,6 +76,7 @@ Edit `config.json` and commit:
   "doubleSingle": false,
   "doubleCore": false,
   "focus": "run",
+  "intensity": "medium",
   "flags": []
 }
 ```
@@ -72,6 +86,7 @@ Edit `config.json` and commit:
 - `equipment`: any of `dumbbell`, `kettlebell`, `band`, `step` (step or bench), `sliders` (or a towel on a smooth floor). Empty means bodyweight only.
 - `movements`: 4 or 5 per round.
 - `doubleSingle` / `doubleCore`: ask for two single-leg or two core movements.
+- `intensity`: `easy`, `medium`, `hard` or `extreme`.
 - `focus`: `run` (run-specific, the default) or `fullbody`.
 - `flags`: areas to always work around, for example `["calf"]`.
 

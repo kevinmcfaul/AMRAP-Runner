@@ -122,6 +122,33 @@ assert.deepStrictEqual(
 
 // every movement actually shows up in generated workouts
 
+// ---- intensity
+{
+  let n = 0;
+  const repsOf = {};
+  for (const intensity of Gen.INTENSITY) for (const format of Gen.FORMATS) for (const phase of Gen.PHASES) for (const equipment of [[], Gen.EQUIPMENT]) {
+    const cfg = Gen.normalizeConfig({ phase, equipment, format, intensity });
+    for (let i = 0; i < 12; i++) {
+      const w = Gen.generate({ exercises, cfg, recent: {} }, `in${i}${phase}`);
+      n++;
+      const probs = Gen.validate(w, cfg, exercises);
+      if (probs.length) fail(`intensity ${intensity} ${format}: ${probs.join(', ')}`);
+      if (w.level !== intensity) fail('workout level not recorded');
+      if (format === 'amrap') {
+        const win = Gen.roundWindow(cfg);
+        if (w.roundSeconds < win[0] * 0.8 || w.roundSeconds > win[1] * 1.15) fail(`${intensity} amrap round ${w.roundSeconds}s outside its window`);
+      }
+      repsOf[intensity + format] = (repsOf[intensity + format] || 0) + (format === 'amrap' ? w.repsPerRound * w.targetRounds : w.repsPerRound);
+    }
+  }
+  for (const f of Gen.FORMATS) {
+    const r = Gen.INTENSITY.map((i) => repsOf[i + f]);
+    if (!(r[0] < r[1] && r[1] < r[2] && r[2] < r[3])) fail(`${f}: total reps do not rise with intensity ${r}`);
+  }
+  if (Gen.cfgKey(Gen.normalizeConfig({ intensity: 'hard' })) === Gen.cfgKey(Gen.normalizeConfig({}))) fail('intensity missing from cfgKey');
+  console.log(`${n} intensity workouts checked.`);
+}
+
 // ---- pain flags, plan modifiers
 {
   const A = Gen.AREAS;

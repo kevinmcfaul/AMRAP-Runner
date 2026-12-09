@@ -22,80 +22,25 @@
       ]
     },
     "2026-12-02": {
-      "title": "Tidy Clock",
-      "format": "emom",
-      "ids": [
-        "drive-up-lunge",
-        "plank-up-down",
-        "plank",
-        "good-morning",
-        "tibialis-raise"
-      ]
-    },
-    "2026-12-03": {
-      "title": "Crisp Spark",
+      "title": "Light Spark",
       "format": "power",
       "ids": [
-        "drive-up-lunge",
-        "plank-up-down",
-        "bird-dog",
-        "quick-calf-raise",
-        "high-knee-march"
-      ]
-    },
-    "2026-12-04": {
-      "title": "Early Rhythm",
-      "format": "emom",
-      "ids": [
-        "single-leg-calf-raise",
-        "superman",
+        "speed-split-squat",
+        "fast-push-up",
         "bicycle-crunch",
-        "hamstring-walkout",
-        "clamshell"
-      ]
-    },
-    "2026-12-05": {
-      "title": "Tempo Loop",
-      "format": "amrap",
-      "ids": [
-        "curtsy-lunge",
-        "fast-push-up",
-        "dead-bug",
-        "speed-squat",
-        "tibialis-wall-raise"
-      ]
-    },
-    "2026-12-06": {
-      "title": "Even Interval",
-      "format": "emom",
-      "ids": [
-        "speed-split-squat",
-        "superman",
-        "heel-tap",
-        "sumo-squat",
-        "tibialis-raise"
-      ]
-    },
-    "2026-12-07": {
-      "title": "Sharp Spring",
-      "format": "power",
-      "ids": [
-        "speed-split-squat",
-        "fast-push-up",
-        "russian-twist",
         "explosive-bridge",
         "step-jack"
       ]
     },
     "2026-12-08": {
-      "title": "Quick Strike",
-      "format": "power",
+      "title": "Patient Trail",
+      "format": "amrap",
       "ids": [
-        "speed-split-squat",
-        "fast-push-up",
-        "heel-tap",
-        "quick-calf-raise",
-        "step-jack"
+        "walking-lunge",
+        "plank-up-down",
+        "plank-shoulder-tap",
+        "tibialis-wall-raise",
+        "bear-crawl"
       ]
     }
   }

@@ -7,7 +7,7 @@
  *
  * Overrides (used by the GitHub Action's "Run workflow" form), all optional:
  *   FORMAT=mix|amrap|emom|power   PHASE=easing|building|ready   EQUIPMENT=dumbbell,band   MOVEMENTS=4|5
- *   FOCUS=run|fullbody  DOUBLE_SINGLE=true  DOUBLE_CORE=true  FLAGS=knee,calf  WEAKER_SIDE=left|right  REROLL=true
+ *   INTENSITY=easy|medium|hard|extreme  FOCUS=run|fullbody  DOUBLE_SINGLE=true  DOUBLE_CORE=true  FLAGS=knee,calf  WEAKER_SIDE=left|right  REROLL=true
  *
  * Reads:  config.json, data/athlete.json (pain flags, weaker side, effort log)
  * Writes: data/today.json, data/today.js (loaded by the page), data/history.json, TODAY.md
@@ -39,6 +39,7 @@ const overrides = {};
 if (env.FORMAT) overrides.format = env.FORMAT.trim().toLowerCase();
 if (env.PHASE) overrides.phase = env.PHASE.trim();
 if (env.FOCUS) overrides.focus = env.FOCUS.trim().toLowerCase();
+if (env.INTENSITY) overrides.intensity = env.INTENSITY.trim().toLowerCase();
 if (env.EQUIPMENT !== undefined && env.EQUIPMENT.trim() !== '') overrides.equipment = list(env.EQUIPMENT);
 if (env.MOVEMENTS) overrides.movements = Number(env.MOVEMENTS);
 if (env.DOUBLE_SINGLE) overrides.doubleSingle = env.DOUBLE_SINGLE === 'true';
@@ -132,7 +133,7 @@ function toMarkdown(pl) {
   const phaseName = { easing: 'Easing back', building: 'Building', ready: 'Ready' }[w.phase];
   const label = Gen.FORMAT_LABEL[w.format];
   const style = w.focus === 'fullbody' ? 'full body, ' : '';
-  const lines = [`# ${w.title}`, '', `**${pl.date}**. ${w.minutes} minute ${label}, ${style}${phaseName} phase${w.intensity === 'light' ? ', trimmed' : ''}.`, '', ...head];
+  const lines = [`# ${w.title}`, '', `**${pl.date}**. ${w.minutes} minute ${label}, ${style}${phaseName} phase${w.level && w.level !== 'medium' ? ', ' + Gen.INTENSITY_LABEL[w.level].toLowerCase() + ' intensity' : ''}${w.intensity === 'light' ? ', trimmed' : ''}.`, '', ...head];
 
   if (w.format === 'amrap') {
     lines.push('Work through the list in order with no planned rest, then start again. Count rounds and reps until the clock hits zero.', '');

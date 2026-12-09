@@ -432,7 +432,7 @@
   // ------------------------------------------------------------ copy
   function workoutText() {
     var w = S.workout, timed = isTimed(w), len = w.moves.length;
-    var lines = [w.title + ' (' + GEN.FORMAT_LABEL[fmtOf(w)] + ' ' + w.minutes + ', ' + PHASE_INFO[w.phase].label + ')'];
+    var lines = [w.title + ' (' + GEN.FORMAT_LABEL[fmtOf(w)] + ' ' + w.minutes + ', ' + PHASE_INFO[w.phase].label + (S.cfg.intensity !== 'medium' ? ', ' + GEN.INTENSITY_LABEL[S.cfg.intensity].toLowerCase() : '') + ')'];
     w.moves.forEach(function (m, i) {
       lines.push((i + 1) + '. ' + GEN.qtyLabel(m) + ' ' + m.name + (m.uses ? ' (' + m.uses + ')' : '') + (timed ? ' [minutes ' + minutesFor(i, len).join(', ') + ']' : ''));
     });
@@ -503,7 +503,7 @@
   }
   function resultsText(short) {
     var w = S.workout, sc = score(), done = completedMoves();
-    var head = w.title + ': ' + w.minutes + ' min ' + GEN.FORMAT_LABEL[fmtOf(w)] + ', ' + PHASE_INFO[w.phase].label;
+    var head = w.title + ': ' + w.minutes + ' min ' + GEN.FORMAT_LABEL[fmtOf(w)] + ', ' + PHASE_INFO[w.phase].label + (S.cfg.intensity !== 'medium' ? ', ' + GEN.INTENSITY_LABEL[S.cfg.intensity].toLowerCase() + ' intensity' : '');
     if (short) return head + '. ' + scoreText(sc) + '. ' + done.map(function (d) { return d.name; }).join(', ') + '.';
     var lines = [head, localDate(), 'Result: ' + scoreText(sc)];
     var ck = S.checkin;
@@ -545,6 +545,9 @@
     var foci = GEN.FOCUS.map(function (f) {
       return '<button class="chip" data-act="focus" data-v="' + f + '" aria-pressed="' + (S.cfg.focus === f) + '"' + dis + '>' + GEN.FOCUS_LABEL[f] + '</button>';
     }).join('');
+    var levels = GEN.INTENSITY.map(function (l) {
+      return '<button class="chip" data-act="intensity" data-v="' + l + '" aria-pressed="' + (S.cfg.intensity === l) + '"' + dis + '>' + GEN.INTENSITY_LABEL[l] + '</button>';
+    }).join('');
     var phases = GEN.PHASES.map(function (p) {
       return '<button class="chip" data-act="phase" data-v="' + p + '" aria-pressed="' + (S.cfg.phase === p) + '"' + dis + '>' + PHASE_INFO[p].label + '</button>';
     }).join('');
@@ -569,6 +572,7 @@
       '<div><p class="group-label">Style</p><div class="seg">' + foci + '</div><p class="hint">' + (S.cfg.focus === 'fullbody'
         ? 'General full-body strength, not tuned for running: squat, hinge, push, pull, core and a loaded full-body movement. Best with a kettlebell or dumbbells, so tick them below. No single-leg requirement.'
         : 'Built for runners: every workout has single-leg work and core, plus stability and prehab.') + '</p></div>' +
+      '<div><p class="group-label">Intensity</p><div class="seg">' + levels + '</div><p class="hint">' + esc(GEN.INTENSITY_NOTE[S.cfg.intensity]) + '</p></div>' +
       '<div><p class="group-label">Format</p><div class="seg">' + formats + '</div><p class="hint">' + FORMAT_INFO[S.cfg.format].hint + '</p></div>' +
       '<div><p class="group-label">Where you are</p><div class="seg">' + phases + '</div><p class="hint">' + PHASE_INFO[S.cfg.phase].hint + '</p></div>' +
       '<div><p class="group-label">What you have</p><div class="chips"><span class="chip fixed">Bodyweight</span>' + eq + '</div></div>' +
@@ -727,7 +731,7 @@
     var stale = (TODAY && S.source === 'published' && TODAY.date !== localDate()) ? '<li>Published for ' + esc(prettyDate(TODAY.date)) + '. Today\'s should land soon.</li>' : '';
     var html =
       '<header><p class="lede">' + (S.cfg.focus === 'fullbody' ? 'Full-body strength' : 'Return-to-run strength') + '</p><h1>' + esc(w.title) + '</h1>' +
-      '<ul class="facts"><li>' + esc(prettyDate(S.source === 'published' ? publishedDate : localDate())) + '</li><li>' + GEN.MINUTES + ' minute ' + GEN.FORMAT_LABEL[fmtOf(w)] + '</li><li>' + PHASE_INFO[S.cfg.phase].label + '</li><li>' + badge + '</li>' + stale + '</ul>' +
+      '<ul class="facts"><li>' + esc(prettyDate(S.source === 'published' ? publishedDate : localDate())) + '</li><li>' + GEN.MINUTES + ' minute ' + GEN.FORMAT_LABEL[fmtOf(w)] + '</li><li>' + PHASE_INFO[S.cfg.phase].label + '</li>' + (S.cfg.intensity !== 'medium' ? '<li>' + GEN.INTENSITY_LABEL[S.cfg.intensity] + '</li>' : '') + '<li>' + badge + '</li>' + stale + '</ul>' +
       '<p class="summary">' + summaryHtml(w) + '</p>' + (startSide() && hasSides() ? '<p class="small">Start each one-sided movement on your ' + startSide() + ' side.</p>' : '') + renderPlan() + '</header>' +
       renderClock() + renderFinish() + renderMoves() + renderControls() +
       '<section class="section"><h2>Before you start</h2><p>Three minutes: march in place for one minute, ten leg swings each side, ten air squats, then five slow reverse lunges each side. Pick loads that leave two reps in reserve every round or minute.</p>' +
@@ -750,6 +754,7 @@
     var act = t.getAttribute('data-act'), v = t.getAttribute('data-v');
     var c = JSON.parse(JSON.stringify(S.cfg));
     if (act === 'format') { c.format = v; applyConfig(c); }
+    else if (act === 'intensity') { c.intensity = v; applyConfig(c); }
     else if (act === 'phase') { c.phase = v; applyConfig(c); }
     else if (act === 'eq') { var i = c.equipment.indexOf(v); if (i >= 0) c.equipment.splice(i, 1); else c.equipment.push(v); applyConfig(c); }
     else if (act === 'count') { c.movements = Number(v); applyConfig(c); }
