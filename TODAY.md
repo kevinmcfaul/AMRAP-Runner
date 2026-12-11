@@ -1,15 +1,15 @@
-# Quiet Rhythm
+# Fast Spark
 
-**2026-12-09**. 20 minute EMOM, Easing back phase.
+**2026-12-10**. 20 minute Power EMOM, Easing back phase.
 
-Every minute on the minute, do the next movement. Whatever time is left in the minute is your rest. 5 movements, 4 times through.
+Every minute on the minute, one short explosive set. Move fast, reset fully between reps, and rest for the rest of the minute. Stop a set early if the reps slow down. 5 movements, 4 times through.
 
-1. **5 reps each side** Reverse lunge (single-leg). Minutes 1, 6, 11, 16. Step back, tap the knee softly, drive up through the front heel.
-2. **12 reps** Prone Y-T raise. Minutes 2, 7, 12, 17. Face down, lift the arms into a Y then a T. Thumbs up.
-3. **30 sec** Forearm plank (core). Minutes 3, 8, 13, 18. Ribs down, glutes squeezed, one straight line.
-4. **6 reps** Hamstring walkout. Minutes 4, 9, 14, 19. Bridge up, walk the heels out and back, hips stay high.
-5. **3 reps each side** Short-foot exercise (single-leg, stability). Minutes 5, 10, 15, 20. Stand on one foot, hand on a wall. Draw the ball of the foot toward the heel to lift the arch without curling the toes. Hold 5 seconds.
+1. **3 reps each side** Speed split squat (single-leg). Minutes 1, 6, 11, 16. Lower for two counts, then drive up as fast as you can without leaving the floor.
+2. **9 reps** Plank up-down. Minutes 2, 7, 12, 17. Total reps. Forearms to hands and back, alternate the lead arm.
+3. **24 reps** Russian twist (core). Minutes 3, 8, 13, 18. Total reps. Lean back slightly, turn the ribs, not just the arms.
+4. **10 reps** Explosive glute bridge. Minutes 4, 9, 14, 19. Drive the hips up fast, squeeze, lower for two counts.
+5. **21 reps** Step jack. Minutes 5, 10, 15, 20. Jumping-jack arms, but step each foot out instead of jumping.
 
-34 reps in one pass through the list (holds not counted). Score yourself by the minutes you finished the full set.
+70 reps in one pass through the list (holds not counted). Score yourself by the minutes you finished the full set.
 
 _Not medical advice. If anything pinches, skip it and ask your physio._

@@ -53,6 +53,17 @@
         "hamstring-walkout",
         "short-foot"
       ]
+    },
+    "2026-12-10": {
+      "title": "Fast Spark",
+      "format": "power",
+      "ids": [
+        "speed-split-squat",
+        "plank-up-down",
+        "russian-twist",
+        "explosive-bridge",
+        "step-jack"
+      ]
     }
   }
 }
