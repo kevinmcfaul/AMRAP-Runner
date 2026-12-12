@@ -64,6 +64,17 @@
         "explosive-bridge",
         "step-jack"
       ]
+    },
+    "2026-12-11": {
+      "title": "Quiet Base",
+      "format": "amrap",
+      "ids": [
+        "curtsy-lunge",
+        "fast-push-up",
+        "dead-bug",
+        "tibialis-wall-raise",
+        "shadow-boxing"
+      ]
     }
   }
 }
