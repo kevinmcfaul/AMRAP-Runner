@@ -75,6 +75,17 @@
         "tibialis-wall-raise",
         "shadow-boxing"
       ]
+    },
+    "2026-12-12": {
+      "title": "Crisp Strike",
+      "format": "power",
+      "ids": [
+        "drive-up-lunge",
+        "plank-up-down",
+        "lying-leg-lower",
+        "speed-squat",
+        "high-knee-march"
+      ]
     }
   }
 }
