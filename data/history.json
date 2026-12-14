@@ -86,6 +86,17 @@
         "speed-squat",
         "high-knee-march"
       ]
+    },
+    "2026-12-13": {
+      "title": "Even Rhythm",
+      "format": "emom",
+      "ids": [
+        "single-leg-rdl",
+        "superman",
+        "side-plank-hip-dip",
+        "calf-raise",
+        "tibialis-raise"
+      ]
     }
   }
 }
