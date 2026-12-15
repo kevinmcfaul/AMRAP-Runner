@@ -97,6 +97,17 @@
         "calf-raise",
         "tibialis-raise"
       ]
+    },
+    "2026-12-15": {
+      "title": "Light Spark",
+      "format": "power",
+      "ids": [
+        "single-leg-power-bridge",
+        "plank-up-down",
+        "dead-bug",
+        "speed-squat",
+        "high-knee-march"
+      ]
     }
   }
 }
