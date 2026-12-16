@@ -108,6 +108,17 @@
         "speed-squat",
         "high-knee-march"
       ]
+    },
+    "2026-12-16": {
+      "title": "Tempo Stride",
+      "format": "amrap",
+      "ids": [
+        "single-leg-glute-bridge",
+        "push-up",
+        "bird-dog",
+        "explosive-bridge",
+        "single-leg-balance"
+      ]
     }
   }
 }
