@@ -119,6 +119,17 @@
         "explosive-bridge",
         "single-leg-balance"
       ]
+    },
+    "2026-12-17": {
+      "title": "Bright Strike",
+      "format": "power",
+      "ids": [
+        "speed-split-squat",
+        "plank-up-down",
+        "side-plank",
+        "quick-calf-raise",
+        "step-jack"
+      ]
     }
   }
 }
