@@ -130,6 +130,17 @@
         "quick-calf-raise",
         "step-jack"
       ]
+    },
+    "2026-12-18": {
+      "title": "Long Stride",
+      "format": "amrap",
+      "ids": [
+        "single-leg-calf-raise",
+        "prone-ytw",
+        "slow-mountain-climber",
+        "short-foot",
+        "bear-crawl"
+      ]
     }
   }
 }
