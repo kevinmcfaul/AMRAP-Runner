@@ -141,6 +141,17 @@
         "short-foot",
         "bear-crawl"
       ]
+    },
+    "2026-12-19": {
+      "title": "Early Rhythm",
+      "format": "emom",
+      "ids": [
+        "single-leg-calf-raise",
+        "prone-ytw",
+        "plank-shoulder-tap",
+        "bent-knee-calf-raise",
+        "psoas-march"
+      ]
     }
   }
 }
