@@ -152,6 +152,17 @@
         "bent-knee-calf-raise",
         "psoas-march"
       ]
+    },
+    "2026-12-20": {
+      "title": "Quiet Pace",
+      "format": "amrap",
+      "ids": [
+        "split-squat",
+        "fast-push-up",
+        "russian-twist",
+        "air-squat",
+        "bear-crawl"
+      ]
     }
   }
 }
