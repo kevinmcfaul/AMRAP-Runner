@@ -1,15 +1,15 @@
-# Quiet Pace
+# Smooth Clock
 
-**2026-12-20**. 20 minute AMRAP, Easing back phase.
+**2026-12-21**. 20 minute EMOM, Easing back phase.
 
-Work through the list in order with no planned rest, then start again. Count rounds and reps until the clock hits zero.
+Every minute on the minute, do the next movement. Whatever time is left in the minute is your rest. 5 movements, 4 times through.
 
-1. **6 reps each side** Split squat (single-leg). Stay in the split stance, drop straight down, front knee tracks the middle toes.
-2. **6 reps** Fast push-up. Lower for two counts, press up as fast as you can. Drop to the knees if form slips.
-3. **16 reps** Russian twist (core). Total reps. Lean back slightly, turn the ribs, not just the arms.
-4. **12 reps** Air squat. Sit between the hips, heels down, drive up.
-5. **8 steps** Bear crawl. Total steps. Knees hover an inch off the floor, opposite hand and foot move together.
+1. **5 reps each side** Single-leg glute bridge (single-leg). Minutes 1, 6, 11, 16. Ribs down, push through the heel, hips level at the top.
+2. **15 reps** Superman raise. Minutes 2, 7, 12, 17. Lift the arms and legs together, pause for a beat.
+3. **9 reps** Lying leg lower (core). Minutes 3, 8, 13, 18. Lower straight legs slowly, stop before the low back lifts.
+4. **6 reps** Hamstring walkout. Minutes 4, 9, 14, 19. Bridge up, walk the heels out and back, hips stay high.
+5. **45 reps** Shadow boxing. Minutes 5, 10, 15, 20. Total punches. Light on the feet, rotate through the hips.
 
-One round takes about 2:24, so aim for roughly 7 rounds. That is 54 reps per round (holds not counted).
+85 reps in one pass through the list (holds not counted). Score yourself by the minutes you finished the full set.
 
 _Not medical advice. If anything pinches, skip it and ask your physio._

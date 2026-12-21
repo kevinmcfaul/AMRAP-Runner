@@ -163,6 +163,17 @@
         "air-squat",
         "bear-crawl"
       ]
+    },
+    "2026-12-21": {
+      "title": "Smooth Clock",
+      "format": "emom",
+      "ids": [
+        "single-leg-glute-bridge",
+        "superman",
+        "lying-leg-lower",
+        "hamstring-walkout",
+        "shadow-boxing"
+      ]
     }
   }
 }
