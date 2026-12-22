@@ -174,6 +174,17 @@
         "hamstring-walkout",
         "shadow-boxing"
       ]
+    },
+    "2026-12-22": {
+      "title": "Easy Trail",
+      "format": "amrap",
+      "ids": [
+        "single-leg-glute-bridge",
+        "fast-push-up",
+        "plank-shoulder-tap",
+        "side-lying-leg-raise",
+        "high-knee-march"
+      ]
     }
   }
 }
