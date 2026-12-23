@@ -185,6 +185,17 @@
         "side-lying-leg-raise",
         "high-knee-march"
       ]
+    },
+    "2026-12-23": {
+      "title": "Tidy Metronome",
+      "format": "emom",
+      "ids": [
+        "reverse-lunge",
+        "push-up",
+        "flutter-kick",
+        "wall-sit",
+        "short-foot"
+      ]
     }
   }
 }

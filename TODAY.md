@@ -1,15 +1,15 @@
-# Easy Trail
+# Tidy Metronome
 
-**2026-12-22**. 20 minute AMRAP, Easing back phase.
+**2026-12-23**. 20 minute EMOM, Easing back phase.
 
-Work through the list in order with no planned rest, then start again. Count rounds and reps until the clock hits zero.
+Every minute on the minute, do the next movement. Whatever time is left in the minute is your rest. 5 movements, 4 times through.
 
-1. **8 reps each side** Single-leg glute bridge (single-leg). Ribs down, push through the heel, hips level at the top.
-2. **6 reps** Fast push-up. Lower for two counts, press up as fast as you can. Drop to the knees if form slips.
-3. **12 reps** Plank shoulder tap (core). Total taps. Feet wide, hips barely move.
-4. **10 reps each side** Side-lying leg raise (stability). Body in one line, lift the top leg slightly behind you with the toes pointing forward.
-5. **30 reps** High-knee march. Total steps. Drive the knee up, swing the opposite arm.
+1. **5 reps each side** Reverse lunge (single-leg). Minutes 1, 6, 11, 16. Step back, tap the knee softly, drive up through the front heel.
+2. **9 reps** Push-up. Minutes 2, 7, 12, 17. Body in one line. Drop to the knees if form slips.
+3. **24 reps** Flutter kick (core). Minutes 3, 8, 13, 18. Total kicks. Low back down, legs long.
+4. **30 sec** Wall sit. Minutes 4, 9, 14, 19. Thighs parallel, back flat against the wall, breathe.
+5. **3 reps each side** Short-foot exercise (single-leg, stability). Minutes 5, 10, 15, 20. Stand on one foot, hand on a wall. Draw the ball of the foot toward the heel to lift the arch without curling the toes. Hold 5 seconds.
 
-One round takes about 3:14, so aim for roughly 5 rounds. That is 84 reps per round (holds not counted).
+49 reps in one pass through the list (holds not counted). Score yourself by the minutes you finished the full set.
 
 _Not medical advice. If anything pinches, skip it and ask your physio._
