@@ -196,6 +196,17 @@
         "wall-sit",
         "short-foot"
       ]
+    },
+    "2026-12-24": {
+      "title": "Early Rhythm",
+      "format": "emom",
+      "ids": [
+        "reverse-lunge",
+        "fast-push-up",
+        "reverse-crunch",
+        "explosive-bridge",
+        "tibialis-wall-raise"
+      ]
     }
   }
 }
