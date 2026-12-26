@@ -218,6 +218,17 @@
         "quick-calf-raise",
         "step-jack"
       ]
+    },
+    "2026-12-26": {
+      "title": "Early Kick",
+      "format": "amrap",
+      "ids": [
+        "single-leg-rdl",
+        "prone-ytw",
+        "bicycle-crunch",
+        "bent-knee-calf-raise",
+        "single-leg-balance"
+      ]
     }
   }
 }
