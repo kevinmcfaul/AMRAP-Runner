@@ -229,6 +229,17 @@
         "bent-knee-calf-raise",
         "single-leg-balance"
       ]
+    },
+    "2026-12-27": {
+      "title": "Even Rhythm",
+      "format": "emom",
+      "ids": [
+        "single-leg-power-bridge",
+        "plank-up-down",
+        "slow-mountain-climber",
+        "bent-knee-calf-raise",
+        "step-jack"
+      ]
     }
   }
 }
