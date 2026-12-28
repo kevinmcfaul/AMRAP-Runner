@@ -240,6 +240,17 @@
         "bent-knee-calf-raise",
         "step-jack"
       ]
+    },
+    "2026-12-28": {
+      "title": "Tempo Lap",
+      "format": "amrap",
+      "ids": [
+        "curtsy-lunge",
+        "superman",
+        "heel-tap",
+        "glute-bridge",
+        "single-leg-balance"
+      ]
     }
   }
 }
