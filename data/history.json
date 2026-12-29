@@ -251,6 +251,17 @@
         "glute-bridge",
         "single-leg-balance"
       ]
+    },
+    "2026-12-29": {
+      "title": "Patient Interval",
+      "format": "emom",
+      "ids": [
+        "split-squat",
+        "superman",
+        "russian-twist",
+        "glute-bridge",
+        "tibialis-raise"
+      ]
     }
   }
 }

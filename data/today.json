@@ -1,7 +1,7 @@
 {
-  "date": "2026-12-28",
+  "date": "2026-12-29",
   "timezone": "America/Toronto",
-  "generatedAt": "2026-12-28T20:59:49.784Z",
+  "generatedAt": "2026-12-29T18:14:05.693Z",
   "trigger": "schedule",
   "salt": "",
   "config": {
@@ -33,11 +33,7 @@
     "log": []
   },
   "recent": {
-    "single-leg-glute-bridge": 2,
-    "superman": 1,
-    "lying-leg-lower": 1,
-    "hamstring-walkout": 1,
-    "shadow-boxing": 1,
+    "single-leg-glute-bridge": 1,
     "fast-push-up": 2,
     "plank-shoulder-tap": 1,
     "side-lying-leg-raise": 1,
@@ -59,15 +55,19 @@
     "prone-ytw": 1,
     "bicycle-crunch": 1,
     "bent-knee-calf-raise": 2,
-    "single-leg-balance": 1,
+    "single-leg-balance": 2,
     "single-leg-power-bridge": 1,
-    "slow-mountain-climber": 1
+    "slow-mountain-climber": 1,
+    "curtsy-lunge": 1,
+    "superman": 1,
+    "heel-tap": 1,
+    "glute-bridge": 1
   },
-  "lastFormat": "emom",
+  "lastFormat": "amrap",
   "workout": {
-    "seed": "2026-12-28||easing|bodyweight|5|0|0|mix|none|run|medium",
-    "title": "Tempo Lap",
-    "format": "amrap",
+    "seed": "2026-12-29||easing|bodyweight|5|0|0|mix|none|run|medium",
+    "title": "Patient Interval",
+    "format": "emom",
     "minutes": 20,
     "phase": "easing",
     "focus": "run",
@@ -76,19 +76,19 @@
     "startSide": null,
     "moves": [
       {
-        "id": "curtsy-lunge",
-        "name": "Curtsy lunge",
+        "id": "split-squat",
+        "name": "Split squat",
         "slot": "single",
         "group": "single",
-        "pat": "lateral",
+        "pat": "lunge",
         "sl": true,
-        "qty": 6,
+        "qty": 5,
         "unit": "reps",
         "side": true,
         "uses": null,
-        "cue": "Step behind and across, keep the front knee stacked over the ankle.",
-        "sec": 52,
-        "reps": 12
+        "cue": "Stay in the split stance, drop straight down, front knee tracks the middle toes.",
+        "sec": 36,
+        "reps": 10
       },
       {
         "id": "superman",
@@ -97,28 +97,28 @@
         "group": "upper",
         "pat": "pull",
         "sl": false,
-        "qty": 10,
+        "qty": 15,
         "unit": "reps",
         "side": false,
         "uses": null,
         "cue": "Lift the arms and legs together, pause for a beat.",
-        "sec": 31,
-        "reps": 10
+        "sec": 38,
+        "reps": 15
       },
       {
-        "id": "heel-tap",
-        "name": "Heel tap",
+        "id": "russian-twist",
+        "name": "Russian twist",
         "slot": "core",
         "group": "core",
         "pat": "rot",
         "sl": false,
-        "qty": 16,
+        "qty": 24,
         "unit": "reps",
         "side": false,
         "uses": null,
-        "cue": "Total taps. Shoulders slightly off the floor, side-bend to each heel.",
-        "sec": 25,
-        "reps": 16
+        "cue": "Total reps. Lean back slightly, turn the ribs, not just the arms.",
+        "sec": 34,
+        "reps": 24
       },
       {
         "id": "glute-bridge",
@@ -127,33 +127,33 @@
         "group": "lower",
         "pat": "bridge",
         "sl": false,
-        "qty": 12,
+        "qty": 15,
         "unit": "reps",
         "side": false,
         "uses": null,
         "cue": "Feet flat, push through the heels, squeeze at the top.",
-        "sec": 36,
-        "reps": 12
+        "sec": 38,
+        "reps": 15
       },
       {
-        "id": "single-leg-balance",
-        "name": "Single-leg balance",
+        "id": "tibialis-raise",
+        "name": "Tibialis raise",
         "slot": "stab",
         "group": "fifth",
-        "pat": "balance",
-        "sl": true,
-        "qty": 20,
-        "unit": "sec",
-        "side": true,
+        "pat": "tib",
+        "sl": false,
+        "qty": 19,
+        "unit": "reps",
+        "side": false,
         "uses": null,
-        "cue": "Stand tall on a soft knee, hips level, the other foot hovering. Fingertips near a wall.",
-        "sec": 50,
-        "reps": 0
+        "cue": "Seated with the heels on the floor, lift the toes toward the shins, lower slowly.",
+        "sec": 38,
+        "reps": 19
       }
     ],
-    "roundSeconds": 194,
-    "repsPerRound": 50,
-    "cycles": null,
-    "targetRounds": 5
+    "roundSeconds": 300,
+    "repsPerRound": 83,
+    "cycles": 4,
+    "targetRounds": null
   }
 }
