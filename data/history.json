@@ -262,6 +262,17 @@
         "glute-bridge",
         "tibialis-raise"
       ]
+    },
+    "2026-12-30": {
+      "title": "Strong Lap",
+      "format": "amrap",
+      "ids": [
+        "single-leg-calf-raise",
+        "fast-push-up",
+        "plank-shoulder-tap",
+        "clamshell",
+        "shadow-boxing"
+      ]
     }
   }
 }
