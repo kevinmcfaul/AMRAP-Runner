@@ -1,7 +1,7 @@
 {
-  "date": "2026-12-30",
+  "date": "2026-12-31",
   "timezone": "America/Toronto",
-  "generatedAt": "2026-12-30T23:00:41.478Z",
+  "generatedAt": "2026-12-31T18:00:33.009Z",
   "trigger": "schedule",
   "salt": "",
   "config": {
@@ -33,12 +33,8 @@
     "log": []
   },
   "recent": {
-    "reverse-lunge": 2,
-    "push-up": 1,
-    "flutter-kick": 1,
-    "wall-sit": 1,
-    "short-foot": 1,
-    "fast-push-up": 1,
+    "reverse-lunge": 1,
+    "fast-push-up": 2,
     "reverse-crunch": 1,
     "explosive-bridge": 1,
     "tibialis-wall-raise": 1,
@@ -60,13 +56,17 @@
     "glute-bridge": 2,
     "split-squat": 1,
     "russian-twist": 1,
-    "tibialis-raise": 1
+    "tibialis-raise": 1,
+    "single-leg-calf-raise": 1,
+    "plank-shoulder-tap": 1,
+    "clamshell": 1,
+    "shadow-boxing": 1
   },
-  "lastFormat": "emom",
+  "lastFormat": "amrap",
   "workout": {
-    "seed": "2026-12-30||easing|bodyweight|5|0|0|mix|none|run|medium",
-    "title": "Strong Lap",
-    "format": "amrap",
+    "seed": "2026-12-31||easing|bodyweight|5|0|0|mix|none|run|medium",
+    "title": "Quick Strike",
+    "format": "power",
     "minutes": 20,
     "phase": "easing",
     "focus": "run",
@@ -75,19 +75,19 @@
     "startSide": null,
     "moves": [
       {
-        "id": "single-leg-calf-raise",
-        "name": "Single-leg calf raise",
+        "id": "drive-up-lunge",
+        "name": "Reverse lunge to knee drive",
         "slot": "single",
         "group": "single",
-        "pat": "calf",
+        "pat": "lunge",
         "sl": true,
-        "qty": 10,
+        "qty": 3,
         "unit": "reps",
         "side": true,
         "uses": null,
-        "cue": "Full range, pause at the top, lower for two counts. Hold a wall for balance.",
-        "sec": 60,
-        "reps": 20
+        "cue": "Step back, then drive up fast and lift the knee to hip height. Control the landing on one foot.",
+        "sec": 22,
+        "reps": 6
       },
       {
         "id": "fast-push-up",
@@ -96,47 +96,47 @@
         "group": "upper",
         "pat": "push",
         "sl": false,
-        "qty": 6,
+        "qty": 10,
         "unit": "reps",
         "side": false,
         "uses": null,
         "cue": "Lower for two counts, press up as fast as you can. Drop to the knees if form slips.",
-        "sec": 18,
-        "reps": 6
+        "sec": 20,
+        "reps": 10
       },
       {
-        "id": "plank-shoulder-tap",
-        "name": "Plank shoulder tap",
+        "id": "slow-mountain-climber",
+        "name": "Slow mountain climber",
         "slot": "core",
         "group": "core",
-        "pat": "antirot",
+        "pat": "antiext",
         "sl": false,
-        "qty": 12,
+        "qty": 15,
         "unit": "reps",
         "side": false,
         "uses": null,
-        "cue": "Total taps. Feet wide, hips barely move.",
-        "sec": 28,
-        "reps": 12
+        "cue": "Total reps. Pause with each knee drawn in, hips level, no bouncing.",
+        "sec": 30,
+        "reps": 15
       },
       {
-        "id": "clamshell",
-        "name": "Clamshell",
-        "slot": "stab",
+        "id": "speed-squat",
+        "name": "Speed squat",
+        "slot": "lower",
         "group": "lower",
-        "pat": "hipabd",
+        "pat": "squat",
         "sl": false,
         "qty": 10,
         "unit": "reps",
-        "side": true,
+        "side": false,
         "uses": null,
-        "cue": "Side-lying, knees bent, lift the top knee without rolling the pelvis back. Add a band above the knees to progress.",
-        "sec": 60,
-        "reps": 20
+        "cue": "Drop under control, then stand up as fast as you can and rise onto the toes.",
+        "sec": 20,
+        "reps": 10
       },
       {
-        "id": "shadow-boxing",
-        "name": "Shadow boxing",
+        "id": "high-knee-march",
+        "name": "High-knee march",
         "slot": "cond",
         "group": "fifth",
         "pat": "cardio",
@@ -145,14 +145,14 @@
         "unit": "reps",
         "side": false,
         "uses": null,
-        "cue": "Total punches. Light on the feet, rotate through the hips.",
-        "sec": 27,
+        "cue": "Total steps. Drive the knee up, swing the opposite arm.",
+        "sec": 24,
         "reps": 30
       }
     ],
-    "roundSeconds": 193,
-    "repsPerRound": 88,
-    "cycles": null,
-    "targetRounds": 5
+    "roundSeconds": 300,
+    "repsPerRound": 71,
+    "cycles": 4,
+    "targetRounds": null
   }
 }
