@@ -1,15 +1,15 @@
-# Quick Strike
+# Tempo Trail
 
-**2026-12-31**. 20 minute Power EMOM, Easing back phase.
+**2027-01-01**. 20 minute AMRAP, Easing back phase.
 
-Every minute on the minute, one short explosive set. Move fast, reset fully between reps, and rest for the rest of the minute. Stop a set early if the reps slow down. 5 movements, 4 times through.
+Work through the list in order with no planned rest, then start again. Count rounds and reps until the clock hits zero.
 
-1. **3 reps each side** Reverse lunge to knee drive (single-leg). Minutes 1, 6, 11, 16. Step back, then drive up fast and lift the knee to hip height. Control the landing on one foot.
-2. **10 reps** Fast push-up. Minutes 2, 7, 12, 17. Lower for two counts, press up as fast as you can. Drop to the knees if form slips.
-3. **15 reps** Slow mountain climber (core). Minutes 3, 8, 13, 18. Total reps. Pause with each knee drawn in, hips level, no bouncing.
-4. **10 reps** Speed squat. Minutes 4, 9, 14, 19. Drop under control, then stand up as fast as you can and rise onto the toes.
-5. **30 reps** High-knee march. Minutes 5, 10, 15, 20. Total steps. Drive the knee up, swing the opposite arm.
+1. **8 reps each side** Single-leg power bridge (single-leg). Drive the hips up fast from one heel, squeeze at the top, lower for two counts.
+2. **6 reps** Push-up. Body in one line. Drop to the knees if form slips.
+3. **16 reps** Heel tap (core). Total taps. Shoulders slightly off the floor, side-bend to each heel.
+4. **20 sec** Wall sit. Thighs parallel, back flat against the wall, breathe.
+5. **6 reps each side** Short-foot exercise (single-leg, stability). Stand on one foot, hand on a wall. Draw the ball of the foot toward the heel to lift the arch without curling the toes. Hold 5 seconds.
 
-71 reps in one pass through the list (holds not counted). Score yourself by the minutes you finished the full set.
+One round takes about 3:24, so aim for roughly 5 rounds. That is 50 reps per round (holds not counted).
 
 _Not medical advice. If anything pinches, skip it and ask your physio._

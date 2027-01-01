@@ -284,6 +284,17 @@
         "speed-squat",
         "high-knee-march"
       ]
+    },
+    "2027-01-01": {
+      "title": "Tempo Trail",
+      "format": "amrap",
+      "ids": [
+        "single-leg-power-bridge",
+        "push-up",
+        "heel-tap",
+        "wall-sit",
+        "short-foot"
+      ]
     }
   }
 }
